@@ -1,6 +1,9 @@
 # $tockBurn changelog
 
 Every published build of $tockBurn (https://elanx.github.io/burn/), newest first. Each entry is dated and keyed to the build's in-app stamp; older entries also carry the git commit hash. Going forward, an entry is added in the same commit as the build it describes. Infrastructure-only commits (deployment retries, plumbing) are not listed.
+## December 3, 2026 · build 20261203T0100000Z
+- When the CNBC script feed fails, it now sits out the rest of the day instead of being retried as a fallback, and a stalled pull can no longer hold up the first screen when the app opens.
+
 ## November 27, 2026 · build 20261127T0100000Z
 - Combined share-class tiles (like Berkshire) now take their session and 52-week ranges from the same class as the displayed price (BRK.B), so the range positions and near-high/low marks are right instead of mixing in the other class's prices.
 
