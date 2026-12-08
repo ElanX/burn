@@ -1,6 +1,12 @@
 # $tockBurn changelog
 
 Every published build of $tockBurn (https://elanx.github.io/burn/), newest first. Each entry is dated and keyed to the build's in-app stamp; older entries also carry the git commit hash. Going forward, an entry is added in the same commit as the build it describes. Infrastructure-only commits (deployment retries, plumbing) are not listed.
+## December 7, 2026 · build 20261208T0100000Z
+- Overnight trading is now covered: from 8 PM to 4 AM ET, the Extended view shows each stock's move since its 8 PM close, and Combined shows the full move since the regular close with after-hours and overnight folded in.
+- Overnight quotes come from the CNBC extended feed; tile sizes stay based on the regular session while prices, moves, and colors update live through the night.
+- A stock that has not traded overnight holds its 8 PM value instead of dropping out or reading as stale.
+- The app opens on the overnight view while the session is running, and the stock detail sheet now shows the 8 PM close and the overnight move.
+
 ## December 3, 2026 · build 20261203T0100000Z
 - When the CNBC script feed fails, it now sits out the rest of the day instead of being retried as a fallback, and a stalled pull can no longer hold up the first screen when the app opens.
 
