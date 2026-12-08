@@ -1,6 +1,9 @@
 # $tockBurn changelog
 
 Every published build of $tockBurn (https://elanx.github.io/burn/), newest first. Each entry is dated and keyed to the build's in-app stamp; older entries also carry the git commit hash. Going forward, an entry is added in the same commit as the build it describes. Infrastructure-only commits (deployment retries, plumbing) are not listed.
+## December 7, 2026 · build 20261208T0200000Z
+- Fixed the regular-session map breaking overnight: once CNBC rolls its quotes into the overnight session, its volume field becomes the new session's tiny running count instead of the regular session's volume, which collapsed most large stocks out of the Price x Vol ranking and left a few merged names (like Berkshire) swallowing the map. Rolled quotes are now detected and their volume treated as not reported, so regular-session sizes stay intact all night.
+
 ## December 7, 2026 · build 20261208T0100000Z
 - Overnight trading is now covered: from 8 PM to 4 AM ET, the Extended view shows each stock's move since its 8 PM close, and Combined shows the full move since the regular close with after-hours and overnight folded in.
 - Overnight quotes come from the CNBC extended feed; tile sizes stay based on the regular session while prices, moves, and colors update live through the night.
