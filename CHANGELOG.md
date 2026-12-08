@@ -1,6 +1,11 @@
 # $tockBurn changelog
 
 Every published build of $tockBurn (https://elanx.github.io/burn/), newest first. Each entry is dated and keyed to the build's in-app stamp; older entries also carry the git commit hash. Going forward, an entry is added in the same commit as the build it describes. Infrastructure-only commits (deployment retries, plumbing) are not listed.
+## December 8, 2026 · build 20261208T0515000Z
+- Overnight sizing no longer borrows yesterday's volume: a previous pull's volume is carried forward only when it belongs to the current or immediately preceding session, names whose rolled overnight quote reports no volume get TradingView's frozen same-day volume fetched for them, and a name with no current-session volume from any feed leaves the Price x Vol map instead of ranking on a prior day's numbers.
+- Fixed Combined overnight: it was showing only the move since the regular close for many stocks (Tesla showed +0.32% after a -10.36% regular session), because CNBC types overnight prints in a way that skipped the compounding. Combined now folds the regular session and the overnight segment together for every stock (Tesla reads about -10.07%).
+- Fixed the overnight anchor for names whose postmarket close was first captured as an echo of the regular close (NVIDIA's anchor was its $130.87 close instead of the $130.32 postmarket close); a verified postmarket close now replaces an echo pin.
+
 ## December 7, 2026 · build 20261208T0200000Z
 - Fixed the regular-session map breaking overnight: once CNBC rolls its quotes into the overnight session, its volume field becomes the new session's tiny running count instead of the regular session's volume, which collapsed most large stocks out of the Price x Vol ranking and left a few merged names (like Berkshire) swallowing the map. Rolled quotes are now detected and their volume treated as not reported, so regular-session sizes stay intact all night.
 
