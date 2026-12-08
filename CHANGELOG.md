@@ -1,6 +1,9 @@
 # $tockBurn changelog
 
 Every published build of $tockBurn (https://elanx.github.io/burn/), newest first. Each entry is dated and keyed to the build's in-app stamp; older entries also carry the git commit hash. Going forward, an entry is added in the same commit as the build it describes. Infrastructure-only commits (deployment retries, plumbing) are not listed.
+## December 8, 2026 · build 20261208T0525000Z
+- Overnight Extended now measures from the regular close, like every other extended hour: from 8 PM to 4 AM it shows the postmarket plus overnight move since the 4 PM close instead of rebasing at the 8 PM postmarket close, so percentages no longer jump at 8 PM. The detail sheet still shows the 8 PM close and lists the overnight-only move alongside the full after-hours move.
+
 ## December 8, 2026 · build 20261208T0515000Z
 - Overnight sizing no longer borrows yesterday's volume: a previous pull's volume is carried forward only when it belongs to the current or immediately preceding session, names whose rolled overnight quote reports no volume get TradingView's frozen same-day volume fetched for them, and a name with no current-session volume from any feed leaves the Price x Vol map instead of ranking on a prior day's numbers.
 - Fixed Combined overnight: it was showing only the move since the regular close for many stocks (Tesla showed +0.32% after a -10.36% regular session), because CNBC types overnight prints in a way that skipped the compounding. Combined now folds the regular session and the overnight segment together for every stock (Tesla reads about -10.07%).
