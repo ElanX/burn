@@ -1,6 +1,9 @@
 # $tockBurn changelog
 
 Every published build of $tockBurn (https://elanx.github.io/burn/), newest first. Each entry is dated and keyed to the build's in-app stamp; older entries also carry the git commit hash. Going forward, an entry is added in the same commit as the build it describes. Infrastructure-only commits (deployment retries, plumbing) are not listed.
+## December 16, 2026 · build 20261216T0910000Z
+- Slow full pulls no longer sit out the whole backfill cap when CNBC is struggling: CNBC-led scopes are watched while they run, a 90% complete build ends the wait at once, and distress (a batch timeout, thin coverage at 10 seconds, or still incomplete at 15 seconds) starts the TradingView blanket scan in parallel with a short CNBC grace, then skips same-host retries. Healthy pulls are unchanged, and the event log now names the slow scope, its coverage, and the hedge.
+
 ## December 8, 2026 · build 20261208T0525000Z
 - Overnight Extended now measures from the regular close, like every other extended hour: from 8 PM to 4 AM it shows the postmarket plus overnight move since the 4 PM close instead of rebasing at the 8 PM postmarket close, so percentages no longer jump at 8 PM. The detail sheet still shows the 8 PM close and lists the overnight-only move alongside the full after-hours move.
 
