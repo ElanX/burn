@@ -1,6 +1,9 @@
 # $tockBurn changelog
 
 Every published build of $tockBurn (https://elanx.github.io/burn/), newest first. Each entry is dated and keyed to the build's in-app stamp; older entries also carry the git commit hash. Going forward, an entry is added in the same commit as the build it describes. Infrastructure-only commits (deployment retries, plumbing) are not listed.
+## December 18, 2026 · build 20261218T2320000Z
+- Fixed stale 1-week (and other period) tile percentages: the saved period-performance map was treated as fresh no matter how old it was, and a 1D open never refetched it, so tapping 1W painted a days-old snapshot under current prices while the header indexes, fetched fresh on the tap, stayed correct. Period taps now refetch from TradingView whenever the saved map is older than 10 minutes, and a completed refetch also repaints the second map in split view.
+
 ## December 16, 2026 · build 20261216T0910000Z
 - Slow full pulls no longer sit out the whole backfill cap when CNBC is struggling: CNBC-led scopes are watched while they run, a 90% complete build ends the wait at once, and distress (a batch timeout, thin coverage at 10 seconds, or still incomplete at 15 seconds) starts the TradingView blanket scan in parallel with a short CNBC grace, then skips same-host retries. Healthy pulls are unchanged, and the event log now names the slow scope, its coverage, and the hedge.
 
