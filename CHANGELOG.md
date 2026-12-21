@@ -1,6 +1,9 @@
 # $tockBurn changelog
 
 Every published build of $tockBurn (https://elanx.github.io/burn/), newest first. Each entry is dated and keyed to the build's in-app stamp; older entries also carry the git commit hash. Going forward, an entry is added in the same commit as the build it describes. Infrastructure-only commits (deployment retries, plumbing) are not listed.
+## December 20, 2026 · build 20261220T2316000Z
+- Fixed a misleading session label: on a Sunday night (or any night the overnight session is live after a non-trading day), Extended and Combined took their weekday from the anchor close, so live overnight trading measured since Friday's close read "Ext · Fri". While the overnight session is actually trading, Extended and Combined now carry no prior-day suffix; Regular keeps "· Fri" because it shows Friday's completed session, and quiet times (Saturday, Sunday before the overnight start) still label Friday's final prints as Friday's. No numbers changed.
+
 ## December 18, 2026 · build 20261218T2320000Z
 - Fixed stale 1-week (and other period) tile percentages: the saved period-performance map was treated as fresh no matter how old it was, and a 1D open never refetched it, so tapping 1W painted a days-old snapshot under current prices while the header indexes, fetched fresh on the tap, stayed correct. Period taps now refetch from TradingView whenever the saved map is older than 10 minutes, and a completed refetch also repaints the second map in split view.
 
