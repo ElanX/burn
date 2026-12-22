@@ -1,6 +1,9 @@
 # $tockBurn changelog
 
 Every published build of $tockBurn (https://elanx.github.io/burn/), newest first. Each entry is dated and keyed to the build's in-app stamp; older entries also carry the git commit hash. Going forward, an entry is added in the same commit as the build it describes. Infrastructure-only commits (deployment retries, plumbing) are not listed.
+## December 21, 2026 · build 20261221T2115000Z
+- Fixed the opening session default in the evening: the overnight session added December 8 made fresh loads anywhere from 8 PM to 4 AM open on Extended, overriding the long-standing rule that opens after the 4 PM close (and on weekends) land on Combined. The overnight override now applies only after midnight; 8 PM to midnight opens land on Combined again, and the morning Extended and regular-hours Regular defaults are unchanged.
+
 ## December 20, 2026 · build 20261220T2316000Z
 - Fixed a misleading session label: on a Sunday night (or any night the overnight session is live after a non-trading day), Extended and Combined took their weekday from the anchor close, so live overnight trading measured since Friday's close read "Ext · Fri". While the overnight session is actually trading, Extended and Combined now carry no prior-day suffix; Regular keeps "· Fri" because it shows Friday's completed session, and quiet times (Saturday, Sunday before the overnight start) still label Friday's final prints as Friday's. No numbers changed.
 
