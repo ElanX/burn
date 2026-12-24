@@ -1,6 +1,9 @@
 # $tockBurn changelog
 
 Every published build of $tockBurn (https://elanx.github.io/burn/), newest first. Each entry is dated and keyed to the build's in-app stamp; older entries also carry the git commit hash. Going forward, an entry is added in the same commit as the build it describes. Infrastructure-only commits (deployment retries, plumbing) are not listed.
+## December 24, 2026 · build 20261224T1535000Z
+- The new high/low trophy pill and the near ("~") pill in both map headings are now always shown whenever their count is above zero, regardless of the Appearance checkboxes. Previously the trophy pill hid when the marks checkbox was off, and the near count zeroed when the Near checkbox was off. The checkboxes still control only the tile marks, rendering, and filtering. Zero counts still hide both pills.
+
 ## December 24, 2026 · build 20261224T1436000Z
 - Restored the two different mark treatments from the original design: true new 52W high/low marks get the border plus the glow (with the lightened, strengthened glow kept at full strength), while Near (within-%) marks are back to border only with no glow. An earlier fix today had given Near marks a 70%-strength glow, erasing the distinction between the classes; that is removed. Toggle independence and the premarket classification (crossed names count as true marks) are unchanged.
 
