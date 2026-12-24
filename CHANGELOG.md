@@ -1,6 +1,9 @@
 # $tockBurn changelog
 
 Every published build of $tockBurn (https://elanx.github.io/burn/), newest first. Each entry is dated and keyed to the build's in-app stamp; older entries also carry the git commit hash. Going forward, an entry is added in the same commit as the build it describes. Infrastructure-only commits (deployment retries, plumbing) are not listed.
+## December 24, 2026 · build 20261224T1541000Z
+- Fixed the near-mark exclusion: outside the premarket window, the near (within-%) classification is now judged independently, from the current price's distance to the pinned 52-week extreme. A stock that printed a new high or low today but currently sits within the % of its extreme now counts in the near pill as well as the trophy pill, and passes the near filter. Before, crossing the extreme removed a name from the near class entirely. Tile treatment is unchanged (the true mark's border plus glow still wins on the tile), the today-mark persistence and trophy count are untouched, and premarket classification is exactly as before.
+
 ## December 24, 2026 · build 20261224T1535000Z
 - The new high/low trophy pill and the near ("~") pill in both map headings are now always shown whenever their count is above zero, regardless of the Appearance checkboxes. Previously the trophy pill hid when the marks checkbox was off, and the near count zeroed when the Near checkbox was off. The checkboxes still control only the tile marks, rendering, and filtering. Zero counts still hide both pills.
 
