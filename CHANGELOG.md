@@ -1,6 +1,9 @@
 # $tockBurn changelog
 
 Every published build of $tockBurn (https://elanx.github.io/burn/), newest first. Each entry is dated and keyed to the build's in-app stamp; older entries also carry the git commit hash. Going forward, an entry is added in the same commit as the build it describes. Infrastructure-only commits (deployment retries, plumbing) are not listed.
+## December 24, 2026 · build 20261224T1402000Z
+- Second pass on the missing inner glow, after the first fix still showed nothing on device: (1) the whole marks drawing pass sat behind the "52W new high/low marks" checkbox alone, so turning that check off suppressed the Near marks too even though their own checkbox stayed on and their pill kept counting; Near marks now follow their own checkbox. (2) The glow itself was effectively invisible: the pure green/red signal color at low alpha over tiles already painted green or red matched the tile's own brightness (measured difference of about zero on a pale tile). The inner glow is now drawn in the signal color lightened toward white, at near double the edge strength (full for true marks, 70% for near marks), fading over a wider rim.
+
 ## December 24, 2026 · build 20261224T1351000Z
 - Fixed the missing inner glow on 52-week marks: "near 52W high/low" proximity marks drew only their border and skipped the glow entirely, and before the 9:30 AM open every mark on screen is a proximity mark (true new high/low marks start with the regular session), so a premarket map showed borders with no glow anywhere. Proximity marks now glow too, at 70% strength, so a true new high or low still stands out at full strength.
 
