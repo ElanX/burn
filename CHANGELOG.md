@@ -1,6 +1,9 @@
 # $tockBurn changelog
 
 Every published build of $tockBurn (https://elanx.github.io/burn/), newest first. Each entry is dated and keyed to the build's in-app stamp; older entries also carry the git commit hash. Going forward, an entry is added in the same commit as the build it describes. Infrastructure-only commits (deployment retries, plumbing) are not listed.
+## December 24, 2026 · build 20261224T1436000Z
+- Restored the two different mark treatments from the original design: true new 52W high/low marks get the border plus the glow (with the lightened, strengthened glow kept at full strength), while Near (within-%) marks are back to border only with no glow. An earlier fix today had given Near marks a 70%-strength glow, erasing the distinction between the classes; that is removed. Toggle independence and the premarket classification (crossed names count as true marks) are unchanged.
+
 ## December 24, 2026 · build 20261224T1427000Z
 - Fixed the swapped-feeling 52W toggles: true new high/low detection is session-gated off before the 9:30 AM open, but the Near test is not gated, and its "within %" check also matched prices that had crossed the 52W extreme outright, so premarket every mark was classified as "near." The top checkbox then had nothing to control, Near appeared to control both, and a setup with new high/low on and Near off showed nothing. In the premarket window only, a price beyond the pinned 52W high/low now classifies as a true mark governed by the top checkbox, and Near keeps only names within the % that have not crossed. Regular-hours and weekend behavior are unchanged. One known quirk: the extremes count pill still follows the session gate, so premarket it can read 0 while crossed tiles show true marks.
 
