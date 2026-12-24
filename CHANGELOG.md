@@ -1,6 +1,9 @@
 # $tockBurn changelog
 
 Every published build of $tockBurn (https://elanx.github.io/burn/), newest first. Each entry is dated and keyed to the build's in-app stamp; older entries also carry the git commit hash. Going forward, an entry is added in the same commit as the build it describes. Infrastructure-only commits (deployment retries, plumbing) are not listed.
+## December 24, 2026 · build 20261224T1351000Z
+- Fixed the missing inner glow on 52-week marks: "near 52W high/low" proximity marks drew only their border and skipped the glow entirely, and before the 9:30 AM open every mark on screen is a proximity mark (true new high/low marks start with the regular session), so a premarket map showed borders with no glow anywhere. Proximity marks now glow too, at 70% strength, so a true new high or low still stands out at full strength.
+
 ## December 21, 2026 · build 20261221T2115000Z
 - Fixed the opening session default in the evening: the overnight session added December 8 made fresh loads anywhere from 8 PM to 4 AM open on Extended, overriding the long-standing rule that opens after the 4 PM close (and on weekends) land on Combined. The overnight override now applies only after midnight; 8 PM to midnight opens land on Combined again, and the morning Extended and regular-hours Regular defaults are unchanged.
 
